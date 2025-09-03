@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atif Ahmad Qureshi - Portfolio</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom CSS for gradients, animations, and themes -->
+    <style>
+        /* CSS Variables for colors, managed by the theme toggle */
+        :root {
+            /* MODIFIED: Updated background gradient colors for a more professional look */
+            --bg-start: #000000; /* A very dark slate color */
+            --bg-end: #000000; /* A deep grey color */
+            --text-color: #E0E0E0;
+            --sub-text-color: #A0A0A0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --header-bg: rgba(10, 10, 10, 0.8);
+            --border-color: #2D2D3A;
+            --purple-600: #9333ea;
+            --purple-700: #7e22ce;
+            --accent-purple: #A855F7;
+            --accent-pink: #EC4899;
+        }
+
+        [data-theme="light"] {
+            --bg-start: #EAEAEA;
+            --bg-end: #F8F8F8;
+            --text-color: #121212;
+            --sub-text-color: #4A4A4A;
+            --card-bg: rgba(0, 0, 0, 0.05);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --border-color: #D1D1E0;
+            --purple-600: #8B5CF6;
+            --purple-700: #7C3AED;
+            --accent-purple: #5A169C;
+            --accent-pink: #D01C98;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* MODIFIED: Updated gradient to new CSS variables */
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Grainy overlay for subtle texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows clicks to pass through */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgpKt+AAAAAXNSR0IArs4c6QAAADhJREFUGFdjYGBgeI3/PwMdgAAJdJ8MGA5EBGQ40sAYyPABd2xIigE22jDggS9jT5kFGNqHjCGAxSABAIqH1lU8z2KBAAAAAElFTSuQmCC');
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .social-link, .service-card, .project-card, .testimonial-card, .contact-input {
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .social-link:hover { transform: translateY(-5px); }
+        .service-card:hover, .project-card:hover { transform: translateY(-8px); }
+        
+        /* Service and Project Card Gradient Effect */
+        .service-card::before, .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .service-card:hover::before, .project-card:hover::before { opacity: 1; }
+
+        .service-icon-wrapper {
+            background: var(--border-color);
+            border-radius: 9999px;
+            padding: 1rem;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .name-gradient {
+            background-image: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .icon-gradient-logo { background-image: linear-gradient(45deg, var(--accent-purple), var(--accent-pink)); }
+        .icon-gradient-business { background-image: linear-gradient(45deg, #3B82F6, #14B8A6); }
+        .icon-gradient-social { background-image: linear-gradient(45deg, #FACC15, #EF4444); }
+        .icon-gradient-website { background-image: linear-gradient(45deg, #22D3EE, #06B6D4); }
+        .icon-gradient-packaging { background-image: linear-gradient(45deg, #92400E, #FBBF24); }
+
+        .icon-gradient-text {
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Gentle shake animation for DP container */
+        @keyframes gentle-shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(3px, 3px) rotate(1.5deg); }
+            50% { transform: translate(-3px, 3px) rotate(-1.5deg); }
+            75% { transform: translate(3px, -3px) rotate(1.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+
+            /* Naya Shaking Animation */
+            0% { transform: translateX(0) translateY(0) rotate(0deg); }
+            20% { transform: translateX(3px) translateY(3px) rotate(2deg); }
+            40% { transform: translateX(-3px) translateY(-3px) rotate(-2deg); }
+            60% { transform: translateX(3px) translateY(3px) rotate(2deg); }
+            80% { transform: translateX(-3px) translateY(-3px) rotate(-2deg); }
+            100% { transform: translateX(0) translateY(0) rotate(0deg); }
+        }
+
+        .dp-container {
+            position: relative;
+            animation: gentle-shake 4s infinite ease-in-out;
+            border-radius: 9999px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: inline-block;
+        }
+        .dp-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+            border-radius: 9999px;
+            z-index: -1;
+            filter: blur(25px);
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+        .header-bg {
+            background: var(--header-bg);
+        }
+
+        /* Unique Button Animation */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        .btn-shine:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        /* The Modal (background) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.8); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Modal Content */
+        .modal-content {
+            position: relative;
+            background-color: var(--card-bg);
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* The Close Button */
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: var(--sub-text-color);
+            font-size: 2rem;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--text-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+/* Naya shaking animation for stars */
+@keyframes stars-shake {
+    0% { transform: translateX(0) translateY(0) rotate(0deg); }
+    20% { transform: translateX(3px) translateY(3px) rotate(2deg); }
+    40% { transform: translateX(-3px) translateY(-3px) rotate(-2deg); }
+    60% { transform: translateX(3px) translateY(3px) rotate(2deg); }
+    80% { transform: translateX(-3px) translateY(-3px) rotate(-2deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+            /* Naya hover animation for stars */
+            @keyframes star-pulse {
+                0% { transform: scale(1); color: var(--sub-text-color); }
+                50% { transform: scale(1.2); color: #FACC15; }
+                100% { transform: scale(1); color: var(--sub-text-color); }
+            }
+
+            /* Stars ko shuru mein chupa dein */
+            .stars-animated i {
+                opacity: 0;
+                transform: scale(0.8);
+                transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            }
+
+            /* Jab scroll se card dikhe, to stars dikhao aur hilao */
+            .testimonial-card.in-view .stars-animated i {
+                opacity: 1;
+                transform: scale(1);
+                animation: stars-shake 1s ease-out;
+            }
+
+            /* Jab card par mouse aaye to stars ko pulse animation do */
+            .testimonial-card:hover .stars-animated i {
+                animation: star-pulse 0.8s ease-in-out infinite alternate;
+            }
+
+
+        /* Modal Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.testimonial-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+        /* Naya Hover Animation */
+    @keyframes star-pulse {
+        0% { transform: scale(1); color: var(--sub-text-color); }
+        50% { transform: scale(1.2); color: #FACC15; }
+        100% { transform: scale(1); color: var(--sub-text-color); }
+}
+
+                /* Stars ko shuru mein chupa dein */
+        .stars-animated i {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+                /* Jab scroll se card dikhe, to stars dikhao aur hilao */
+        .testimonials-card.in-view .stars-animated i {
+            opacity: 1;
+            transform: scale(1);
+            animation: stars-shake 1s ease-out;
+}
+
+                /* Jab card par mouse aaye to stars ko pulse animation do */
+        .testimonial-card:hover .stars-animated i {
+            animation: star-pulse 0.8s ease-in-out infinite alternate;
+}
+
+        /* Naya gradient effect yahan shuru hota hai */
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(168, 85, 247, 0.15), rgba(59, 130, 246, 0.15));
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .testimonial-card:hover::before {
+            opacity: 1;
+        }
+        /* Naya gradient effect yahan khatam hota hai */
+
+    </style>
+</head>
+<body class="text-gray-100" data-theme="dark">
+
+    <!-- ===== HEADER SECTION ===== -->
+    <header class="fixed top-0 w-full z-50 py-4 px-6 header-bg backdrop-blur-lg border-b border-gray-700">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <!-- Left Side - Social Icons -->
+         <div class="flex items-center space-x-4 flex-shrink-0">
+
+                <a href="https://www.behance.net/atifahmad26" class="social-link text-gray-400 hover:text-white transition-colors duration-300">
+                    <img src="behance-icon-seeklogo [Converted].png" alt="Behance" class="w-6 h-6">
+                </a>
+                <a href="https://www.linkedin.com/in/atif-ahmad-qureshi-046382258/" class="social-link text-gray-400 hover:text-white transition-colors duration-300">
+                    <img src="icons8-linkedin-240.png" class="w-6 h-6">
+                </a>
+                <a href="https://www.fiverr.com/sellers/atif_ahmadq/edit" class="social-link text-gray-400 hover:text-white transition-colors duration-300">
+                    <img src="fiverr.png" alt="Fiverr" class="w-6 h-6">
+                </a>
+                <a href="" class="social-link text-gray-400 hover:text-white transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d=""></path>
+                    </svg>
+                </a>
+            </div>
+            <!-- Right Side - Navigation and Theme Toggle -->
+           <nav class="flex flex-wrap items-center space-x-2 sm:space-x-4 md:space-x-6 text-sm sm:text-base">
+
+                <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300">About Me</a>
+                <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-300">Services</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-white transition-colors duration-300">My Work</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300">Contact</a>
+                <!-- Button to toggle between light and dark themes -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center p-2 bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600 transition-colors duration-300 ">
+                    <i id="theme-icon" class="fa-solid fa-sun"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section class="py-20 md:py-32">
+            <!-- MODIFIED: Reduced horizontal spacing from space-x-12 to space-x-8 -->
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center md:space-x-6">
+                <div class="md:w-1/2 text-center md:text-left">
+                   
+                    <h1 class="text-4xl md:text-6xl font-bold hero-title name-gradient">Atif Ahmad Qureshi</h1>
+                    <p class="text-xl md:text-2xl mt-2" style="color: var(--sub-text-color);">Designing Identities, Growing Brands.</p>
+                    <p class="text-lg mt-6 max-w-lg" style="color: var(--sub-text-color);">
+                        Transforming ideas into <span class="name-gradient">memorable brand identities</span>. I help businesses grow by creating authentic, impactful designs that connect with people.
+                    </p>
+                    <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                        <!-- 'View My Work' button -->
+                        <a href="#portfolio" class="btn-shine bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg" style="background-color: var(--purple-600); color: var(--text-color);">
+                            View My Work
+                        </a>
+                        <!-- 'Contact Me' button -->
+                        <a href="#contact" class="btn-shine bg-transparent border border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white font-bold py-3 px-6 rounded-lg" style="border-color: var(--purple-600); color: var(--purple-600); --tw-bg-opacity: 0; --tw-text-opacity: 1;">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <!-- Profile picture container -->
+                <div class="md:w-1/2 flex justify-center md:justify-end mt-8 md:mt-0">
+                    <div class="dp-container">
+                        <!-- MODIFIED: Removed border-4 and border-gray-700 classes -->
+                        <img src="Atif DP (2).png" alt="Atif Ahmad DP" class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ME SECTION ===== -->
+        <section id="about" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold hero-title text-center mb-12 name-gradient">About Me</h2>
+                <p class="text-lg leading-relaxed max-w-4xl mx-auto text-center" style="color: var(--sub-text-color);">
+                    I’m Atif Ahmad Qureshi, a passionate Brand Identity & Visual Designer who helps businesses grow with creativity that speaks louder than words. From logos, packaging, and websites to social media management, product photoshoots, promotional videos, and ad designs, I craft designs that connect brands with people. My focus is on building unique, lasting identities while helping startups and companies grow faster with impactful visuals and minimal expenses.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES SECTION ===== -->
+        <section id="services" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold hero-title text-center mb-12 name-gradient">My Services</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Service 1: Logo Design Card -->
+                    <div class="service-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="service-icon-wrapper mx-auto mb-4">
+                            <i class="fa-solid fa-pen-nib text-4xl icon-gradient-text icon-gradient-logo"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-color);">Logo Design</h3>
+                        <p style="color: var(--sub-text-color);">Crafting unique logos that capture your brand's essence and make a memorable first impression.</p>
+                    </div>
+                    <!-- Service 2: Business Cards & Brochures Card -->
+                    <div class="service-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="service-icon-wrapper mx-auto mb-4">
+                            <i class="fa-solid fa-address-card text-4xl icon-gradient-text icon-gradient-business"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-color);">Business Cards & Brochures</h3>
+                        <p style="color: var(--sub-text-color);">Creating compelling business cards and brochures that tell a powerful story and engage your audience.</p>
+                    </div>
+                    <!-- Service 3: Posters & Social Media Posts Card -->
+                    <div class="service-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="service-icon-wrapper mx-auto mb-4">
+                            <i class="fa-solid fa-share-nodes text-4xl icon-gradient-text icon-gradient-social"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-color);">Posters & Social Media Posts</h3>
+                        <p style="color: var(--sub-text-color);">Designing stunning visuals that elevate your social presence and drive engagement.</p>
+                    </div>
+                    <!-- Service 4: E-commerce & Website Design Card -->
+                    <div class="service-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="service-icon-wrapper mx-auto mb-4">
+                            <i class="fa-solid fa-laptop-code text-4xl icon-gradient-text icon-gradient-website"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-color);">E-commerce & Website Design</h3>
+                        <p style="color: var(--sub-text-color);">Developing packaging that not only protects your product but also creates an unforgettable unboxing experience.</p>
+                    </div>
+                    <!-- Service 5: Packaging Designs Card -->
+                    <div class="service-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="service-icon-wrapper mx-auto mb-4">
+                            <i class="fa-solid fa-box-open text-4xl icon-gradient-text icon-gradient-packaging"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-color);">Packaging Designs</h3>
+                        <p style="color: var(--sub-text-color);">Developing packaging that not only protects your product but also creates an unforgettable unboxing experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PORTFOLIO / SHOWCASE SECTION ===== -->
+        <section id="portfolio" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold hero-title text-center mb-12 name-gradient">My Work</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 (Logo Design) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Logo Design">
+                        <img src="logo.png" alt="Logo design project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Logo Design</h3>
+                        </div>
+                    </div>
+                    <!-- Project Card 2 (Business Cards) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Business Cards">
+                        <img src="bcard.png" alt="Business cards project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Business Cards</h3>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 (Social Media) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Social Media">
+                        <img src="sm post.png" alt="Social Media graphics project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Social Media</h3>
+                        </div>
+                    </div>
+                     <!-- Project Card 4 (Product Shootouts) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Product Shootouts">
+                        <img src="product shoot.png" alt="Product shootouts project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Product Shootouts</h3>
+                        </div>
+                    </div>
+                    <!-- Project Card 5 (Packaging Designs) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Packaging Designs">
+                        <img src="packaging.png" alt="Packaging designs project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Packaging Designs</h3>
+                        </div>
+                    </div>
+                    <!-- Project Card 6 (Poster and Brochures Designs) -->
+                    <div class="project-card group relative rounded-lg overflow-hidden shadow-xl cursor-pointer" style="background-color: var(--card-bg);" data-category="Poster and Brochures Designs">
+                        <img src="b and Poster.png" alt="Poster and brochures designs project thumbnail" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-black bg-opacity-50 text-white">
+                            <h3 class="text-xl font-semibold">Poster and Brochures Designs</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS SECTION ===== -->
+        <section id="testimonials" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+              
+                <h2 class="text-4xl font-bold hero-title text-center mb-12 name-gradient">What Clients Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Testimonial Card 1 -->
+                    <div class="testimonial-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                        <div class="mb-4 text-yellow-400">
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+</div>
+                        <p class="text-lg italic" style="color: var(--sub-text-color);">
+                            "Atif is a rare talent who truly understands brand strategy. He not only delivered a stunning logo, but he gave us a visual identity that our team is proud to stand behind."
+                        </p>
+                        <p class="mt-4 font-semibold" style="color: var(--text-color);">- Sarah Chen, Founder of [Client Company Name]</p>
+                    </div>
+                    <!-- Testimonial Card 2 -->
+                    <div class="testimonial-card p-8 rounded-lg shadow-xl text-center" style="background-color: var(--card-bg);">
+                       <div class="mb-4 text-yellow-400">
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
+</div>
+                        <p class="text-lg italic" style="color: var(--sub-text-color);">
+                            "Working with Atif was a dream. He took our rough idea and turned it into a polished, professional design that perfectly captured our brand’s personality."
+                        </p>
+                        <p class="mt-4 font-semibold" style="color: var(--text-color);">- Mark Davis, Marketing Director at [Client Company Name]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold hero-title text-center mb-12 name-gradient">Let’s Build Your Brand Together</h2>
+                <p class="text-lg text-center max-w-2xl mx-auto mb-10" style="color: var(--sub-text-color);">
+                    Whether you have a clear vision or just a spark of an idea, I’ll help transform it into a memorable brand identity. Let’s connect and create something impactful together.
+                </p>
+                <!-- Contact form elements -->
+                <form class="max-w-xl mx-auto space-y-6">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 rounded-lg bg-white bg-opacity-10 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600 transition-colors duration-300" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                    <input type="email" placeholder="Your Email" class="w-full p-4 rounded-lg bg-white bg-opacity-10 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600 transition-colors duration-300" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                    <textarea placeholder="Your Message" rows="6" class="w-full p-4 rounded-lg bg-white bg-opacity-10 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600 transition-colors duration-300" style="background-color: var(--card-bg); border-color: var(--border-color);"></textarea>
+                    <a href="mailto:[atifzaidawal@hotmail.com]?subject=Project%20Inquiry%20from%20Portfolio&body=Hi Atif, I saw your portfolio and would like to talk about a project." target="_blank" class="w-full btn-shine bg-purple-600 text-white py-4 rounded-lg font-semibold text-center block" style="background-color: var(--purple-600); color: var(--text-color);"> Get in Touch 🚀 </a>
+                    
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER SECTION ===== -->
+        <footer class="py-8 text-center bg-transparent" style="color: var(--sub-text-color);">
+            <div class="container mx-auto px-6">
+                <p>&copy; 2024 Atif Ahmad Qureshi. All Rights Reserved.</p>
+                <div class="mt-4 flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.627-5.373-12-12-12zm0 22c-5.514 0-10-4.486-10-10S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10zm-1.875-15.625l-2.735-2.735a.625.625 0 01.884-.884l2.735 2.735a.625.625 0 01-.884.884zM12 15a3 3 0 110-6 3 3 0 010 6zm5.875 3.375l2.735 2.735a.625.625 0 01-.884.884l-2.735-2.735a.625.625 0 01.884-.884z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===== MODAL / POP-UP WINDOW ===== -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title" class="text-3xl font-bold hero-title text-center mb-8 name-gradient"></h2>
+            <!-- This is where the project images and text will be inserted by JavaScript -->
+            <div id="modal-body" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Example of what will be inserted here dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== JAVASCRIPT SECTION ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+           // ===== Scroll-triggered animation logic =====
+const testimonialsSection = document.getElementById('testimonials');
+let hasAnimated = false; // Taki animation sirf ek baar chale
+
+function onScroll() {
+    // Section ki position check karein
+    const rect = testimonialsSection.getBoundingClientRect();
+
+    // Jab section screen mein aa jaye aur animation chali na ho
+    if (rect.top <= window.innerHeight - 150 && !hasAnimated) {
+        // Testimonial cards par 'in-view' class add karein
+        const testimonialCards = testimonialsSection.querySelectorAll('.testimonial-card');
+        testimonialCards.forEach(card => {
+            card.classList.add('in-view');
+        });
+
+        hasAnimated = true; // Flag set karein
+        window.removeEventListener('scroll', onScroll); // Listener hata dein
+    }
+}
+
+// Scroll event listener add karein
+window.addEventListener('scroll', onScroll);
+
+// Page load par bhi check karein agar section pehle se visible ho
+onScroll();
+
+
+            // Theme toggle functionality
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                body.setAttribute('data-theme', savedTheme);
+            } else if (prefersDark) {
+                body.setAttribute('data-theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+            }
+
+            updateThemeIcon(body.getAttribute('data-theme'));
+
+            function updateThemeIcon(theme) {
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                }
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            // ===== Modal functionality =====
+            const projectCards = document.querySelectorAll('.project-card');
+            const modal = document.getElementById('projectModal');
+            const closeBtn = document.querySelector('.close-btn');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+
+            // Define a simple data structure for your projects. You can easily add more here.
+            const projectData = {
+                'Logo Design': [
+                    { title: 'Project 1', image: 'df logo.png', url:'https://www.behance.net/gallery/233089971/Brand-Identity-for-Dragon-Forge'},
+                    { title: 'Project 2', image: 'haya logo.png', url:'https://www.behance.net/gallery/226513309/Branding-Logo-Redesign-Haya-By-Halima' },
+                    { title: 'Project 3', image: 'quresih logo.png', url:'https://www.behance.net/gallery/225692931/Logo-Design-YouTube-Channel-Branding' },
+                    { title: 'Project 4', image: 'haya 2nd logo.png', url:'https://www.behance.net/gallery/225225643/Branding-Logo-Designing-Project-for-Haya-By-Halima' }
+
+
+                ],
+                'Social Media': [
+                    { title: 'Project 1', image: 'Session SM post Salman BIC (2).png' },
+                    { title: 'Project 2', image: 'design_1.png' },
+                    { title: 'Project 3', image: 'sdsd.png' },
+                    { title: 'Project 4', image: 'Meet our team for DF (1).png' },
+                    {title: 'Project 6', image:'visit post 2.png'},
+                    {title: 'Project 7', image:'5.png'},
+                    { title: 'Project 5', image: 'FACEBOOK BANNER shameer 1.png' },
+                  { title: 'Project 6', image: '4.png' },
+                  { title: 'Project 6', image: '3 (2).png' }
+                ],
+                'Business Cards': [
+                    { title: 'Project 1', image: 'BC DF.png' },
+                    { title: 'Project 2', image: '3.png' },
+                    { title: 'Project 3', image: 'Dragon Forge BC1 (2).png' },
+                    //{ title: 'Project 4', image: 'https://placehold.co/600x400/14B8A6/ffffff?text=Card+Sample+4' },
+                    //{ title: 'Project 5', image: 'https://placehold.co/600x400/3B82F6/ffffff?text=Card+Sample+5' }
+                ],
+                'Product Shootouts': [
+                   /* { title: 'Project 1', image: 'https://placehold.co/600x400/FACC15/ffffff?text=Shootout+Sample+1' },
+                    { title: 'Project 2', image: 'https://placehold.co/600x400/EF4444/ffffff?text=Shootout+Sample+2' },
+                    { title: 'Project 3', image: 'https://placehold.co/600x400/FACC15/ffffff?text=Shootout+Sample+3' },
+                    { title: 'Project 4', image: 'https://placehold.co/600x400/EF4444/ffffff?text=Shootout+Sample+4' },
+                    { title: 'Project 5', image: 'https://placehold.co/600x400/FACC15/ffffff?text=Shootout+Sample+5' }*/
+                ],
+                'Packaging Designs': [
+                   /* { title: 'Project 1', image: 'https://placehold.co/600x400/06B6D4/ffffff?text=Packaging+Sample+1' },
+                    { title: 'Project 2', image: 'https://placehold.co/600x400/22D3EE/ffffff?text=Packaging+Sample+2' },
+                    { title: 'Project 3', image: 'https://placehold.co/600x400/06B6D4/ffffff?text=Packaging+Sample+3' },
+                    { title: 'Project 4', image: 'https://placehold.co/600x400/22D3EE/ffffff?text=Packaging+Sample+4' },
+                    { title: 'Project 5', image: 'https://placehold.co/600x400/06B6D4/ffffff?text=Packaging+Sample+5' }*/
+                ],
+                'Poster and Brochures Designs': [
+                    { title: 'Project 1', image: 'sm post.png' },
+                    { title: 'Project 2', image: 'Green Environment Reusable Bag Quote Instagram Post (1000 x 900 px) (3).png' },
+                    { title: 'Project 3', image: 'Blue Minimalist Concert Promo Facebook Event Cover (6).png' },
+                    { title: 'Project 4', image: 'Orange and Yellow Music Event Flyer (11).png' },
+                    { title: 'Project 5', image: 'Green Environment Reusable Bag Quote Instagram Post (1).png' },
+                    { title: 'Project 6', image: 'Orange and Yellow Music Event Flyer (10).png' },
+                    { title: 'Project 7', image: 'flyer.png' }
+                ]
+            };
+
+                      // Loop through each project card and add a click listener
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.getAttribute('data-category');
+                    if (category && projectData[category]) {
+                        // Update the modal's title
+                        modalTitle.textContent = category;
+                        
+                        // Clear previous content
+                        modalBody.innerHTML = '';
+                        
+                        // Populate modal with projects for the selected category
+                        projectData[category].forEach(project => {
+                            const projectElement = document.createElement('div');
+                            projectElement.className = 'project-card relative rounded-lg overflow-hidden shadow-xl';
+                            projectElement.style.backgroundColor = 'var(--card-bg)';
+                            // MODIFIED: Wrapped the image and content in a link tag
+                            const projectContent = `<img src="${project.image}" alt="${project.title}" class="w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-75">
+    <div class="p-4">
+        <h4 class="text-xl font-semibold">${project.title}</h4>
+    </div>`;
+
+if (project.url) {
+    // Agar url hai to clickable link banayenge
+    projectElement.innerHTML = `<a href="${project.url}" target="_blank" class="block group">${projectContent}</a>`;
+} else {
+    // Agar url nahi hai to sirf image block banayenge
+    projectElement.innerHTML = `<div class="block group">${projectContent}</div>`;
+}
+                            modalBody.appendChild(projectElement);
+                        });
+                        
+                        // Show the modal
+                        modal.style.display = 'flex';
+                    }
+                });
+            });
+
+            // Close the modal when the close button is clicked
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Close the modal if the user clicks anywhere outside of it
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
